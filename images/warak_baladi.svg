@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="100%" height="100%" fill="#e9efe6"/>
+  <g transform="translate(80,120)">
+    <rect width="1440" height="660" rx="16" fill="#d6e8d8"/>
+    <text x="720" y="340" font-family="Cairo, sans-serif" font-size="56" text-anchor="middle" fill="#2a4f2d">ورق عنب بلدي</text>
+    <text x="720" y="420" font-family="Cairo, sans-serif" font-size="28" text-anchor="middle" fill="#2a4f2d">صورة مؤقتة — سيتم استبدالها بصورة المنتج الحقيقية</text>
+  </g>
+</svg>

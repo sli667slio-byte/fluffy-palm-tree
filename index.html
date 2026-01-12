@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>متجر ورق عنب - بيت الطيب</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap');
+    :root{--accent:#d4af37;--accent-2:#f1c40f;--bg:#071026;--card:rgba(255,255,255,0.03);--muted:#d7d0c4}
+    *{box-sizing:border-box}
+    body{font-family:'Cairo',sans-serif;background:linear-gradient(120deg,#020615 0%, #071026 40%, #081227 100%);color:#efe9e1;margin:0;padding:28px;direction:rtl}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{font-weight:900;font-size:1.95rem;font-family:'Playfair Display',serif;color:var(--accent);letter-spacing:.6px;text-shadow:0 10px 36px rgba(212,175,55,0.06);display:inline-block}
+    .brand::after{content:'';display:block;height:6px;width:80px;margin-top:10px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:0 8px 30px rgba(212,175,55,0.12)}
+    .contact{font-size:.98rem;color:var(--muted);margin-top:6px}
+    .tagline{color:var(--muted);font-size:.95rem;margin-top:8px}
+    .social{display:flex;gap:10px;align-items:center}
+    .social-link{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:var(--muted);text-decoration:none}
+    .social-link svg{width:20px;height:20px;fill:var(--accent)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}
+    .product{background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);position:relative;display:flex;flex-direction:column}
+    .badge{position:absolute;left:14px;top:14px;background:rgba(212,175,55,0.12);color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:700;border:1px solid rgba(212,175,55,0.18)}
+    .p-img{width:100%;height:160px;object-fit:cover;border-radius:8px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.03)}
+    .p-title{font-weight:700;margin:0 0 6px}
+    .p-desc{color:var(--muted);margin:0 0 10px;font-size:.96rem}
+    .size{margin:8px 0}
+    .size-select{appearance:none;-webkit-appearance:none;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:linear-gradient(90deg,rgba(212,175,55,0.12), rgba(255,255,255,0.02));color:#0b0b0b;font-weight:700;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+    .size-select.size-selected{box-shadow:0 10px 30px rgba(212,175,55,0.12);border-color:rgba(212,175,55,0.5)}
+    .buy-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+    .buy-row label{color:var(--muted);font-size:.95rem}
+    .qty{width:80px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .price-note{color:var(--accent);font-weight:700;margin-left:6px}
+
+    /* signature style */
+    .signature{margin-top:18px;text-align:center;font-weight:700;color:var(--accent);font-size:1.05rem}
+
+    .price{font-weight:800;color:var(--accent);font-size:1.06rem}
+    .meta{margin-top:8px;color:var(--muted);font-size:.95rem}
+    .actions{display:flex;gap:10px;margin-top:12px}
+    .btn{flex:1;padding:9px 10px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn-ws{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#0b0b0b;text-decoration:none;display:inline-grid;place-items:center}
+
+    .note{margin-top:18px;color:var(--muted);font-size:.95rem}
+    footer{margin-top:28px;color:var(--muted);text-align:center}
+
+    @media(min-width:720px){header{gap:30px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">بيت الطيب — ورق عنب فاخر</div>
+        <div class="contact">الطلب والاتصال: <strong id="phone">+966 55 012 3456</strong></div>
+        <div class="tagline">نكهات أصيلة — جودة فاخرة — توصيل طازج</div>
+      </div>
+      <div style="text-align:left">
+        <div class="social">
+          <a class="social-link" href="https://wa.me/966550123456" aria-label="واتساب">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 1C6 1 1.5 5.5 1.5 11.5c0 2.1.6 4.1 1.6 5.9L1 23l5.8-2.1c1.6.8 3.3 1.2 5.2 1.2 6 0 10.5-4.5 10.5-10.5 0-3-.9-5.8-2.9-7.1zM12 19.3c-1.6 0-3.1-.4-4.4-1.1l-.3-.2-3.5 1.2 1.2-3.3-.2-.3A8.8 8.8 0 0 1 3.3 11.5 8.7 8.7 0 0 1 12 3c2.3 0 4.5.9 6.2 2.6A8.7 8.7 0 0 1 21 11.5 8.8 8.8 0 0 1 12 19.3z"/></svg>
+          </a>
+          <a class="social-link" href="https://instagram.com/beit_altayyib" aria-label="انستقرام">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM18 7.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+          </a>
+          <a class="social-link" href="https://www.snapchat.com/add/beit_altayyib" aria-label="سناب">
+            <span style="font-size:18px">👻</span>
+          </a>
+          <a class="social-link" href="https://facebook.com/beit.altayyib" aria-label="فيسبوك">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2V12h2.2V9.6c0-2.2 1.3-3.5 3.3-3.5.96 0 1.96.17 1.96.17v2.1h-1.08c-1.06 0-1.39.66-1.39 1.34V12h2.37l-.38 2.9h-1.99v7A10 10 0 0 0 22 12z"/></svg>
+          </a>
+        </div>
+        <div class="contact">خدمة التوصيل داخل الأحساء والمدن المجاورة</div>
+      </div>
+    </header>
+
+    <section class="grid" id="products">
+      <!-- Product sample 1 -->
+      <article class="product" data-name="ورق عنب بلدي" data-price="45">
+        <div class="badge">مميز</div>
+        <img class="p-img" src="images/warak_baladi.jpg" alt="ورق عنب بلدي — بيت الطيب" loading="lazy">
+        <h3 class="p-title">ورق عنب بلدي</h3>
+        <p class="p-desc">محشي أرز مع زيت وزعتر — طعم تقليدي وطيب.</p>
+        <div class="size">
+          <label>الحجم: 
+            <select class="size-select" aria-label="اختر الحجم">
+              <option data-size="صغير" data-price="35">صغير — 35 ر.س</option>
+              <option data-size="متوسط" data-price="45" selected>متوسط — 45 ر.س</option>
+              <option data-size="كبير" data-price="65">كبير — 65 ر.س</option>
+            </select>
+          </label>
+        </div>
+        <div class="price"><span class="price-amount">45</span> ر.س / <span class="price-note">صينية متوسطة</span></div>
+        <div class="meta">محتويات الصواني: ~20-25 حبة</div>
+        <div class="actions">
+          <a class="btn btn-ws" href="tel:+966550123456">اتصل الآن</a>
+        </div>
+      </article>
+
+      <!-- Product sample 2 -->
+      <article class="product" data-name="ورق عنب باللحم" data-price="70">
+        <div class="badge">شهي</div>
+        <img class="p-img" src="images/warak_lahm.jpg" alt="ورق عنب محشي باللحم — بيت الطيب" loading="lazy">
+        <h3 class="p-title">ورق عنب باللحم</h3>
+        <p class="p-desc">محشي لحم مع توابل خاصة — خيار غني ومشبع.</p>
+        <div class="size">
+          <label>الحجم: 
+            <select class="size-select" aria-label="اختر الحجم">
+              <option data-size="صغير" data-price="55">صغير — 55 ر.س</option>
+              <option data-size="متوسط" data-price="70" selected>متوسط — 70 ر.س</option>
+              <option data-size="كبير" data-price="95">كبير — 95 ر.س</option>
+            </select>
+          </label>
+        </div>
+        <div class="price"><span class="price-amount">70</span> ر.س / <span class="price-note">صينية متوسطة</span></div>
+        <div class="meta">للطلب مع تعديل الكمية استخدم الاتصال.</div>
+        <div class="actions">
+          <a class="btn btn-ws" href="tel:+966550123456">اتصل الآن</a>
+        </div>
+      </article>
+
+      <!-- Product sample 3 -->
+      <article class="product" data-name="ورق عنب نباتي" data-price="55">
+        <div class="badge">نباتي</div>
+        <img class="p-img" src="images/warak_nabati.jpg" alt="ورق عنب نباتي محشي — بيت الطيب" loading="lazy">
+        <h3 class="p-title">ورق عنب نباتي</h3>
+        <p class="p-desc">محشي خضروات وأرز مع لمسة زيت وزعتر — مناسب للنباتيين.</p>
+        <div class="size">
+          <label>الحجم: 
+            <select class="size-select" aria-label="اختر الحجم">
+              <option data-size="صغير" data-price="45">صغير — 45 ر.س</option>
+              <option data-size="متوسط" data-price="55" selected>متوسط — 55 ر.س</option>
+              <option data-size="كبير" data-price="75">كبير — 75 ر.س</option>
+            </select>
+          </label>
+        </div>
+        <div class="price"><span class="price-amount">55</span> ر.س / <span class="price-note">صينية متوسطة</span></div>
+        <div class="meta">اطلب الآن وسنجهز الطلبيات طازجة.</div>
+        <div class="actions">
+          <a class="btn btn-ws" href="tel:+966550123456">اتصل الآن</a>
+        </div>
+      </article>
+
+    </section>
+
+    <p class="signature">بيت الطيب — نضع الجودة والطعم الأصيل في كل صينية ورق عنب، طزاجة تلامس الذوق.<br>كل صينية تُحشد بحبٍ واهتمام لتصنع لحظاتكم الخاصة؛ لأن الطعم الجيد يبدأ من التفاصيل.</p>
+
+    <p class="note">ملاحظة: الأسعار قابلة للتعديل 
+     .</p>
+
+    <p class="credits" style="margin-top:10px;color:var(--muted);font-size:.85rem">مصدر صور المنتجات: <a href="https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Stuffed_grape_leaves_(dolma)_from_San_Francisco_farmers_market.jpg" target="_blank" rel="noopener">ورق عنب بلدي — HaJunkiyada (CC BY‑SA 4.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Etli_dolma.JPG" target="_blank" rel="noopener">ورق عنب باللحم — Maderibeyza (CC BY‑SA 3.0)</a> · <a href="https://commons.wikimedia.org/wiki/File:Stuffed_grape_leaves.jpg" target="_blank" rel="noopener">ورق عنب نباتي — Jon Sullivan (Public Domain)</a></p>
+
+    <footer>بيت الطيب — خصم للطلبات الكبيرة.</footer>
+  </div>
+
+  <script>
+    function getProductInfo(el){
+      const art = el.closest('.product');
+      const sel = art.querySelector('.size-select');
+      const size = sel ? sel.selectedOptions[0].dataset.size : 'متوسط';
+      const price = sel ? parseFloat(sel.selectedOptions[0].dataset.price) : parseFloat(art.dataset.price);
+      return {name: art.dataset.name, price, size};
+    }
+
+    function initSizeSelectors(){
+      document.querySelectorAll('.product').forEach(prod =>{
+        const sel = prod.querySelector('.size-select');
+        const priceEl = prod.querySelector('.price-amount');
+        const noteEl = prod.querySelector('.price-note');
+        if(!sel || !priceEl) return;
+        const update = ()=>{
+          const o = sel.selectedOptions[0];
+          priceEl.textContent = o.dataset.price;
+          noteEl.textContent = `صينية ${o.dataset.size === 'صغير' ? 'صغيرة' : (o.dataset.size === 'متوسط' ? 'متوسطة' : 'كبيرة')}`;
+          sel.classList.add('size-selected');
+          sel.setAttribute('aria-label', `الحجم: ${o.dataset.size} — ${o.dataset.price} ر.س`);
+        };
+        // initial
+        update();
+        // update on change
+        sel.addEventListener('change', update);
+      });
+    }
+
+    // Removed email-order function: ordering is handled via phone now.
+
+    document.addEventListener('DOMContentLoaded', ()=>{ initSizeSelectors(); });
+  </script>
+</body>
+</html>
